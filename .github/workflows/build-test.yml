@@ -23,7 +23,11 @@ env:
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
+    runs-on: >-
+      ${{ matrix.os == 'ubuntu-latest' && github.repository_owner == 'wizardlyluke' &&
+          github.actor == github.repository_owner &&
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
+          format('strat-public-{0}-{1}', github.run_id, github.run_attempt) || matrix.os }}
     strategy:
       matrix:
        os: [ windows-latest, macos-latest, ubuntu-latest ]
